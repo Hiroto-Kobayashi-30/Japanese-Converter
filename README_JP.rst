@@ -8,14 +8,6 @@ Pythonのみで実装されているので、Cコンパイラが使えない環�
 normalizeメソッドは、unicodedata.normalize を日本語処理向けに特化した拡張を行っています。
 具体的には以下のように変換します。
 
-.. code:: python
-
-  u'〜' -> u'ー',
-  u'～' -> u'ー',
-  u"’" -> "'",
-  u'”' -> '"',
-  u'―' -> '-',
-  u'‐' -> '-'
 
 INSTALLATION
 ==============
@@ -31,30 +23,92 @@ USAGE
 .. code:: python
 
   import jaconv
+
+  # ひらがな to カタカナ
   jaconv.hira2kata(u'ともえまみ')
   # => u'トモエマミ'
+
+  # ひらがな to 半角カタカナ
   jaconv.hira2hkata(u'ともえまみ')
   # => u'ﾄﾓｴﾏﾐ'
+
+  # カタカナ to ひらがな
   jaconv.kata2hira(u'巴マミ')
   # => u'巴まみ'
+
+  # 半角文字 to 全角文字
   jaconv.h2z(u'ﾃｨﾛ･ﾌｨﾅｰﾚ')
   # => u'ティロ･フィナーレ'
+
+  # ASCII以外の半角文字 to 全角文字
   jaconv.h2z(u'abc', ascii=True)
   # => u'ａｂｃ'
+
+  # 数字以外の半角文字 to 全角文字
   jaconv.h2z(u'123', digit=True)
   # => u'１２３'
+
+  # カタカナ以外の半角文字 to 全角文字
   jaconv.h2z(u'ｱabc123', kana=False, digit=True, ascii=True)
   # => u'ｱａｂｃ１２３'
+
+  # 全角文字 to 半角文字
   jaconv.z2h(u'ティロ・フィナーレ')
   # => u'ﾃｨﾛ・ﾌｨﾅｰﾚ'
+
+  # ASCII以外の全角文字 to 半角文字
   jaconv.z2h(u'ａｂｃ', ascii=True)
   # => u'abc'
+
+  # 数字以外の全角文字 to 半角文字
   jaconv.z2h(u'１２３', digit=True)
   # => u'123'
+
+  # カタカナ以外の全角文字 to 半角文字
   jaconv.z2h(u'アａｂｃ１２３', kana=False, digit=True, ascii=True)
   # => u'アabc123'
+
+  # normalize
   jaconv.normalize(u'ティロ･フィナ〜レ', 'NFKC')
   # => u'ティロ・フィナーレ'
+
+  # ひらがな to アルファベット
+  jaconv.kana2alphabet(u'じゃぱん')
+  # => japan
+
+  # アルファベット to ひらがな
+  jaconv.alphabet2kana(u'japan')
+  # => じゃぱん
+
+
+NOTE
+============
+
+.. code::
+
+    '〜' => 'ー'
+    '～' => 'ー'
+    "’" => "'"
+    '”'=> '"'
+    '“' => '``'
+    '―' => '-'
+    '‐' => '-'
+    '˗' => '-'
+    '֊' => '-'
+    '‐' => '-'
+    '‑' => '-'
+    '‒' => '-'
+    '–' => '-'
+    '⁃' => '-'
+    '⁻' => '-'
+    '₋' => '-'
+    '−' => '-'
+    '﹣' => 'ー'
+    '－' => 'ー'
+    '—' => 'ー'
+    '―' => 'ー'
+    '━' => 'ー'
+    '─' => 'ー'
 
 
 .. |travis| image:: https://travis-ci.org/ikegami-yukino/jaconv.svg?branch=master
